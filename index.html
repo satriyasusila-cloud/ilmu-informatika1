@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ilmu Informatika Kelas 10 — Susila (Abs 5, X6)</title>
+  <meta name="description" content="Materi lengkap Informatika kelas 10: Konsep Dasar, Algoritma & Pemrograman, Jaringan & Internet, Keamanan & Etika Digital. Tema gelap biru dengan animasi halus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-start:#020617;
+      --bg-end:#0b1020;
+      --card:#0f172a;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --accent:#60a5fa;
+      --accent-2:#22d3ee;
+      --radius:22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.04) inset;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:"Plus Jakarta Sans",system-ui,Segoe UI,Roboto,Arial;
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.08), transparent 60%),
+                  radial-gradient(900px 600px at 10% 20%, rgba(96,165,250,.10), transparent 60%),
+                  linear-gradient(180deg,var(--bg-start),var(--bg-end));
+      overflow-x:hidden;
+    }
+    a{color:var(--text)}
+    img{display:block;max-width:100%;height:auto;border-radius:16px; border:1px solid rgba(148,163,184,.14)}
+
+    /* NAV */
+    .nav{ position:sticky; top:0; z-index:50; backdrop-filter: blur(10px) saturate(1.2); background: rgba(2,6,23,.55); border-bottom:1px solid rgba(148,163,184,.12); }
+    .wrap{max-width:1100px; margin:0 auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px}
+    .brand .dot{width:12px; height:12px; border-radius:999px; background: linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 0 24px rgba(34,211,238,.55)}
+    .links{display:flex; gap:16px; font-weight:700}
+    .links a{text-decoration:none; opacity:.92}
+
+    /* HERO */
+    .hero{position:relative; z-index:1; padding:64px 22px 24px}
+    .hero .inner{max-width:1100px; margin:0 auto; display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; align-items:center}
+    .headline{font-size: clamp(32px, 5vw, 56px); line-height:1.04; margin:0 0 14px; font-weight:800}
+    .sub{color:var(--muted); font-size:clamp(15px, 2.1vw, 18px); margin:0 0 18px}
+    .meta{display:flex; gap:10px; flex-wrap:wrap}
+    .pill{font-weight:700; font-size:14px; border-radius:999px; padding:8px 12px; border:1px solid rgba(148,163,184,.18); background:rgba(148,163,184,.08)}
+    .card{background:linear-gradient(180deg, rgba(15,23,42,.75), rgba(2,6,23,.75)); border:1px solid rgba(148,163,184,.12); border-radius: var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .hero .card{transform: perspective(800px) rotateX(0deg) rotateY(0deg); transition: transform .5s ease;}
+
+    /* CONTENT */
+    section{position:relative; z-index:1}
+    .section{max-width:1100px; margin:20px auto; padding:22px}
+    .h2{font-size: clamp(24px, 3.6vw, 34px); margin:0 0 10px; font-weight:800; color:var(--accent)}
+    .lead{color:var(--muted); margin:0 0 14px}
+    .grid{display:grid; grid-template-columns:1.05fr .95fr; gap:22px}
+    .list{display:grid; gap:12px}
+    .li{display:flex; gap:12px; align-items:flex-start}
+    .li .icon{width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#031022; font-weight:900; box-shadow:0 10px 20px rgba(34,211,238,.2)}
+    .li .txt{flex:1}
+    .li .txt b{display:block; margin-bottom:4px}
+
+    pre{margin:0; border-radius:14px; overflow:auto; background:#0b1226; border:1px solid rgba(148,163,184,.16); font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; padding:16px; font-size:13px; color:#dbeafe}
+
+    /* Reveal */
+    .reveal{opacity:0; transform: translateY(16px); will-change: transform,opacity}
+    .reveal.show{opacity:1; transform:none; transition: opacity .8s ease, transform .8s ease}
+
+    /* Footer */
+    footer{position:relative; z-index:1; margin-top:30px; padding:28px 22px 48px; color:var(--muted)}
+    .foot{max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center}
+
+    /* BG film + particles */
+    #stars{position:fixed; inset:0; z-index:0}
+    .film{position:fixed; inset:0; pointer-events:none; z-index:0; background: radial-gradient(1200px 1200px at 50% 50%, rgba(96,165,250,.08), transparent 60%); mix-blend-mode:screen; opacity:.55; filter:saturate(1.1); animation: drift 22s ease-in-out infinite alternate; transform: translateZ(0);}
+    @keyframes drift{from{transform:translate3d(-2%, -2%,0) scale(1.02)} to{transform:translate3d(2%,2%,0) scale(1.06)}}
+
+    /* Media */
+    .imgwrap{position:relative; overflow:hidden; border-radius:18px}
+    .imgwrap img{transform:scale(1.02); transition:transform .6s ease}
+    .imgwrap:hover img{transform:scale(1.06)}
+
+    @media (max-width: 900px){
+      .hero .inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .film{animation:none}
+      .reveal{opacity:1; transform:none}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="film" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span> Informatika Kelas 10</div>
+      <div class="links">
+        <a href="#bab1">Bab 1</a>
+        <a href="#bab2">Bab 2</a>
+        <a href="#bab3">Bab 3</a>
+        <a href="#bab4">Bab 4</a>
+        <a href="#tentang">Tentang</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="inner">
+      <div>
+        <h1 class="headline">Ilmu Informatika — Kelas X<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Susila • Absen 5 • X6</span></h1>
+        <p class="sub">Situs ini menyajikan materi inti Informatika kelas 10 yang disusun rapi dalam empat bab panjang: Konsep Dasar, Algoritma & Pemrograman, Jaringan & Internet, serta Keamanan & Etika Digital. Desain gelap biru tua dengan animasi halus untuk pengalaman membaca yang nyaman.</p>
+        <div class="meta">
+          <span class="pill">Contoh + Rangkuman</span>
+        </div>
+      </div>
+      <div class="card" id="tilt">
+        <div style="display:grid; gap:10px">
+          <div style="display:flex; gap:10px; align-items:center">
+            <div class="dot" style="width:10px; height:10px"></div>
+            <div style="font-weight:800">Identitas Pembuat</div>
+          </div>
+          <div class="list">
+            <div class="li"><div class="icon">👤</div><div class="txt"><b>Nama:</b> Susila</div></div>
+            <div class="li"><div class="icon">#</div><div class="txt"><b>Nomor Absen:</b> 5</div></div>
+            <div class="li"><div class="icon">🏫</div><div class="txt"><b>Kelas:</b> X6</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BAB 1 -->
+  <section id="bab1" class="section reveal">
+    <div class="grid">
+      <div class="card">
+        <h2 class="h2">Bab 1 — Konsep Dasar Informatika</h2>
+        <p class="lead">Informatika adalah ilmu tentang representasi, pemrosesan, dan penyebaran informasi menggunakan sistem komputasi. Di kelas X, fokusnya pada pemahaman pondasi: bagaimana komputer merepresentasikan data, peran perangkat keras & perangkat lunak, serta bagaimana manusia berinteraksi dengan sistem tersebut.</p>
+        <div class="list">
+          <div class="li"><div class="icon">1</div><div class="txt"><b>Data, Informasi, & Pengetahuan</b> Data adalah fakta mentah (angka, teks, citra) yang belum memiliki makna. Ketika diolah melalui proses seperti pengurutan, pengelompokan, atau perhitungan, data menjadi informasi yang berguna untuk keputusan. Informasi yang dipahami, dihubungkan dengan konteks, dan diinternalisasi akan berkembang menjadi pengetahuan. Rantai ini penting agar solusi digital tidak hanya akurat tetapi juga relevan.</div></div>
+          <div class="li"><div class="icon">2</div><div class="txt"><b>Representasi Data Biner</b> Komputer bekerja dengan bit (0/1). Teks direpresentasikan menggunakan kode (ASCII/Unicode), gambar melalui piksel dan model warna (RGB), sementara audio direkam sebagai sampel amplitudo pada interval waktu tertentu. Pemahaman representasi ini membantu menjelaskan mengapa ukuran file berbeda dan bagaimana kompresi bekerja.</div></div>
+          <div class="li"><div class="icon">3</div><div class="txt"><b>Perangkat Keras Inti</b> CPU mengeksekusi instruksi, RAM menyimpan data sementara, penyimpanan permanen (SSD/HDD) menampung data jangka panjang, dan perangkat I/O (keyboard, layar, sensor) memungkinkan interaksi. Arsitektur von Neumann memisahkan memori dan pemroses, memungkinkan program umum berjalan pada hardware yang sama.</div></div>
+          <div class="li"><div class="icon">4</div><div class="txt"><b>Perangkat Lunak</b> Sistem operasi (misal Windows, Linux) mengelola sumber daya dan menyediakan layanan dasar; aplikasi (editor teks, browser) memecahkan masalah spesifik. Lapisan perangkat lunak (kernel, driver, pustaka) bekerja bersama agar aplikasi stabil dan aman.</div></div>
+          <div class="li"><div class="icon">5</div><div class="txt"><b>Antarmuka & Aksesibilitas</b> Desain antarmuka yang baik mempertimbangkan konsistensi, umpan balik, dan akses bagi semua pengguna (misal kontras warna, navigasi keyboard, teks alternatif). Prinsip ini memastikan teknologi inklusif dan etis.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imgwrap">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="Ilustrasi chip dan rangkaian komputer">
+        </div>
+        <h3 style="margin:16px 0 8px">Ringkasan Bab 1</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Semua data digital pada akhirnya direduksi menjadi bit (0/1).</li>
+          <li>Hardware menyediakan kemampuan, software mengarahkannya.</li>
+          <li>Desain yang berpusat pada manusia membuat solusi lebih bermanfaat.</li>
+        </ul>
+        <h3 style="margin:16px 0 8px">Glosarium Mini</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li><b>Bit/Byte:</b> Unit paling kecil penyimpanan data; 8 bit = 1 byte.</li>
+          <li><b>Pixel:</b> Titik warna pada layar/gambar; kepadatan memengaruhi ketajaman.</li>
+          <li><b>Kernel:</b> Bagian inti OS yang mengelola hardware.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2 -->
+  <section id="bab2" class="section reveal">
+    <div class="grid">
+      <div class="card">
+        <h2 class="h2">Bab 2 — Algoritma & Pemrograman Dasar</h2>
+        <p class="lead">Algoritma adalah serangkaian langkah logis untuk menyelesaikan masalah. Pemrograman menerjemahkan algoritma tersebut ke bahasa yang dimengerti komputer. Tujuan di tingkat pemula adalah membangun pola pikir komputasional: memecah masalah, mengenali pola, melakukan abstraksi, dan merancang algoritma yang jelas.</p>
+        <div class="list">
+          <div class="li"><div class="icon">A</div><div class="txt"><b>Menulis Algoritma</b> Gunakan <i>pseudocode</i> atau diagram alir (flowchart) untuk memvisualisasikan langkah-langkah. Setiap langkah harus terurut, jelas, dan dapat dieksekusi. Struktur kontrol umum: sekuensial (berurutan), seleksi (if/else), dan iterasi (perulangan).</div></div>
+          <div class="li"><div class="icon">B</div><div class="txt"><b>Variabel & Tipe Data</b> Variabel menyimpan nilai. Tipe umum: integer, float, boolean, string. Memilih tipe yang tepat meningkatkan akurasi perhitungan dan efisiensi memori.</div></div>
+          <div class="li"><div class="icon">C</div><div class="txt"><b>Struktur Data Dasar</b> Array/list menyimpan koleksi berurutan; dictionary/map menyimpan pasangan kunci–nilai untuk akses cepat; stack/queue mengelola urutan masuk/keluar tertentu.</div></div>
+          <div class="li"><div class="icon">D</div><div class="txt"><b>Uji & Debug</b> Uji dengan data normal, ekstrem, dan kasus tepi. Gunakan cetak nilai (<i>print</i>) atau debugger untuk melacak alur program, dan tulis komentar seperlunya.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imgwrap">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop" alt="Coding di laptop">
+        </div>
+        <h3 style="margin-top:16px">Contoh Pseudocode & Kode</h3>
+        <pre>// Pseudocode: Hitung rata-rata nilai
+input n
+sum ← 0
+untuk i dari 1 sampai n:
+  baca x
+  sum ← sum + x
+rata ← sum / n
+cetak rata</pre>
+        <pre># Python: Pencarian nilai maksimum
+n = int(input("Jumlah data: "))
+data = []
+for _ in range(n):
+    data.append(float(input("Masukkan nilai: ")))
+max_val = data[0]
+for v in data:
+    if v > max_val:
+        max_val = v
+print("Maksimum:", max_val)</pre>
+        <p class="lead">Perhatikan penggunaan variabel, perulangan, dan seleksi. Prinsip <i>readability</i> (keterbacaan) sangat penting: penamaan yang jelas dan susunan kode yang rapi memudahkan pemeliharaan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 3 -->
+  <section id="bab3" class="section reveal">
+    <div class="grid">
+      <div class="card">
+        <h2 class="h2">Bab 3 — Jaringan Komputer & Internet</h2>
+        <p class="lead">Jaringan memungkinkan perangkat saling bertukar data. Internet adalah jaringan raksasa yang menghubungkan jutaan jaringan di seluruh dunia. Memahami konsep ini membantu kita menjelaskan bagaimana pesan terkirim dari ponsel ke server dan kembali lagi.</p>
+        <div class="list">
+          <div class="li"><div class="icon">1</div><div class="txt"><b>Perangkat Jaringan</b> <b>Router</b> mengarahkan paket antar jaringan, <b>switch</b> menghubungkan perangkat dalam satu LAN secara efisien, dan <b>access point</b> menyediakan koneksi nirkabel. Modem mengubah sinyal ISP agar bisa digunakan di rumah/sekolah.</div></div>
+          <div class="li"><div class="icon">2</div><div class="txt"><b>Protokol & Layer</b> Model konseptual OSI/TCP-IP membagi fungsi jaringan jadi lapisan (fisik, data link, jaringan, transport, aplikasi). <b>IP</b> mengalamatkan paket, <b>TCP</b> menjamin keandalan, <b>UDP</b> untuk kecepatan, <b>DNS</b> menerjemahkan nama domain ke alamat IP, dan <b>HTTP/HTTPS</b> menjadi tulang punggung web.</div></div>
+          <div class="li"><div class="icon">3</div><div class="txt"><b>Alamat & Subnet</b> IPv4 ditulis sebagai empat oktet (mis. 192.168.1.10). Subnetting membagi jaringan agar lebih efisien dan aman. Gateway default menghubungkan jaringan lokal ke internet.</div></div>
+          <div class="li"><div class="icon">4</div><div class="txt"><b>Topologi</b> Bintang memusat pada switch; <i>mesh</i> memiliki banyak rute untuk redundansi; bus/cincin jarang dipakai modern tetapi penting secara historis. Pemilihan topologi memengaruhi kinerja dan biaya.</div></div>
+          <div class="li"><div class="icon">5</div><div class="txt"><b>Lalu Lintas Web</b> Saat membuka situs, browser melakukan DNS lookup, membuat koneksi (TCP/TLS), mengirim permintaan HTTP, lalu menerima respons (HTML/CSS/JS/gambar). Caching mempercepat akses berulang, CDN mendistribusikan konten mendekati pengguna.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imgwrap">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Server dan jaringan data">
+        </div>
+        <h3 style="margin-top:16px">Contoh Alur HTTPS (Sederhana)</h3>
+        <pre>Client ----- TLS Handshake -----> Server
+   |           (sertifikat)           |
+   |---- Encrypted HTTP Request ----> |
+   | <---- Encrypted HTTP Response ---|
+Keuntungan: kerahasiaan, integritas, autentikasi.</pre>
+        <h3 style="margin:16px 0 8px">Latihan Pemahaman</h3>
+        <ol style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Jelaskan perbedaan fungsi router vs switch dalam LAN sekolah.</li>
+          <li>Sebutkan peran DNS saat kamu mengetikkan alamat web.</li>
+          <li>Kapan sebaiknya memilih UDP dibanding TCP?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 4 -->
+  <section id="bab4" class="section reveal">
+    <div class="grid">
+      <div class="card">
+        <h2 class="h2">Bab 4 — Keamanan Siber & Etika Digital</h2>
+        <p class="lead">Keamanan siber menjaga kerahasiaan, integritas, dan ketersediaan informasi (CIA triad). Etika digital memastikan teknologi digunakan secara bertanggung jawab, menghormati privasi, dan meminimalkan dampak negatif.</p>
+        <div class="list">
+          <div class="li"><div class="icon">A</div><div class="txt"><b>Ancaman Umum</b> <i>Phishing</i> menipu pengguna agar memberikan data, <i>malware</i> merusak atau mencuri, <i>DDoS</i> membanjiri layanan sampai tidak tersedia, dan salah konfigurasi membuka celah kebocoran.</div></div>
+          <div class="li"><div class="icon">B</div><div class="txt"><b>Perlindungan Dasar</b> Gunakan autentikasi dua faktor, perbarui sistem, aktifkan enkripsi perangkat, kelola izin aplikasi, gunakan jaringan tamu untuk IoT, dan cadangkan data ke lokasi terpisah.</div></div>
+          <div class="li"><div class="icon">C</div><div class="txt"><b>Jejak Digital & Privasi</b> Data yang kita bagikan (lokasi, foto, metadata) dapat disalahgunakan. Atur visibilitas akun, batasi aplikasi pihak ketiga, dan pahami kebijakan privasi.</div></div>
+          <div class="li"><div class="icon">D</div><div class="txt"><b>Etika dalam Komputasi</b> Hindari plagiarisme kode, hormati lisensi perangkat lunak, pertimbangkan bias algoritmik, dan desainlah sistem yang inklusif dan hemat energi.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imgwrap">
+          <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1600&auto=format&fit=crop" alt="Ilustrasi keamanan siber">
+        </div>
+        <h3 style="margin-top:16px">Checklist Keamanan Pribadi</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Gunakan kata sandi unik & panjang (manajer sandi disarankan).</li>
+          <li>Aktifkan MFA pada email, media sosial, dan perbankan.</li>
+          <li>Update OS/aplikasi secara berkala; hindari sumber tidak resmi.</li>
+          <li>Cadangkan data penting (3-2-1 rule: 3 salinan, 2 media, 1 offsite).</li>
+          <li>Waspadai tautan/lampiran mencurigakan; verifikasi alamat domain.</li>
+        </ul>
+        <h3 style="margin:16px 0 8px">Studi Kasus Singkat</h3>
+        <p class="lead">Sebuah sekolah mengalami kebocoran data akibat kata sandi admin yang lemah. Perbaikan: kebijakan kata sandi kuat, audit berkala, MFA, serta edukasi rutin untuk staf & siswa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang / Footer -->
+  <section id="tentang" class="section reveal">
+    <div class="card">
+      <div class="grid" style="align-items:center">
+        <div>
+          <h2 class="h2">Tentang Situs</h2>
+          <p class="lead">Materi ini disusun oleh <b>Susila</b> (Absen 5, Kelas X6) sebagai rangkuman komprehensif untuk pembelajaran Informatika kelas 10. Konten dirancang agar mudah dibaca, kaya contoh, dan mengikuti prinsip aksesibilitas. Animasi menggunakan kanvas partikel dan efek reveal yang ringan sehingga tetap mulus di berbagai perangkat.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px">
+            <span class="pill">Biru Tua ke Hitaman</span>
+            <span class="pill">Animasi HD 60 FPS</span>
+            <span class="pill">Responsif & Aksesibel</span>
+            <span class="pill">Empat Bab Panjang</span>
+          </div>
+        </div>
+        <div class="imgwrap">
+          <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1600&auto=format&fit=crop" alt="Ilustrasi UI modern">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>© 2025 • Informatika Kelas 10 — Susila (Abs 5, X6)</div>
+      <a href="#top" style="color:var(--text); text-decoration:none">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Parallax tilt untuk kartu identitas
+    (function(){
+      const el = document.getElementById('tilt'); if(!el) return; let raf; const damp = 28;
+      const onMove = (e)=>{ const r = el.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2; const dx=(e.clientY-cy)/damp, dy=(e.clientX-cx)/damp; cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ el.style.transform=`perspective(800px) rotateX(${dx}deg) rotateY(${-dy}deg)`; }); };
+      const reset=()=>{ el.style.transform='perspective(800px) rotateX(0) rotateY(0)'; };
+      window.addEventListener('mousemove', onMove); window.addEventListener('mouseleave', reset);
+    })();
+
+    // Scroll reveal
+    (function(){
+      const io = new IntersectionObserver((entries)=>{ entries.forEach((en)=>{ if(en.isIntersecting){ en.target.classList.add('show'); io.unobserve(en.target); } }); },{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    })();
+
+    // Particle background (bintang)
+    (function(){
+      const c = document.getElementById('stars'); const ctx = c.getContext('2d'); let w,h,dpr,parts,tick=0;
+      const rand=(a,b)=>a+Math.random()*(b-a);
+      function resize(){ dpr=Math.min(window.devicePixelRatio||1,2); w=c.width=Math.floor(innerWidth*dpr); h=c.height=Math.floor(innerHeight*dpr); c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px'; init(); }
+      function init(){ const count=Math.floor((innerWidth*innerHeight)/8500); parts=Array.from({length:count},()=>({x:rand(0,w),y:rand(0,h),r:rand(.6,1.8)*dpr,vx:rand(-.06,.06)*dpr,vy:rand(-.06,.06)*dpr,a:rand(.35,.85)})); }
+      function step(){ tick++; ctx.clearRect(0,0,w,h); const grad=ctx.createRadialGradient(w*.5,h*.35,0,w*.5,h*.35,Math.max(w,h)*.9); grad.addColorStop(0,'rgba(96,165,250,0.04)'); grad.addColorStop(1,'rgba(2,6,23,0)'); ctx.fillStyle=grad; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation='lighter'; for(const p of parts){ p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.closePath(); const flick=.85+.15*Math.sin((tick+p.x)*0.003); ctx.fillStyle=`rgba(96,165,250,${p.a*flick})`; ctx.fill(); } ctx.globalCompositeOperation='source-over'; requestAnimationFrame(step); }
+      window.addEventListener('resize', resize, {passive:true}); resize(); step();
+    })();
+
+    // Smooth anchor scroll (bonus)
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          const id=a.getAttribute('href'); if(id.length<2) return;
+          const el=document.querySelector(id); if(!el) return;
+          e.preventDefault();
+          window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth'});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
